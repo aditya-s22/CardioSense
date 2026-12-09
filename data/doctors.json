@@ -1,0 +1,114 @@
+[
+  {
+    "id": "DOC-001",
+    "name": "Dr. Krishan Yadav",
+    "qualification": "MD",
+    "specialty": "Cardiologist",
+    "hospital": "Yatharth Hospital",
+    "city": "Noida",
+    "address": "Yatharth Super Speciality Hospital, Noida Ext. West",
+    "experience_years": 10,
+    "rating": 4.8,
+    "reviews_count": 12,
+    "consultation_fee": 400,
+    "phone": "+916353418837",
+    "email": "contact@hospital.org",
+    "available_days": [
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ],
+    "available_time": "09:00 AM - 05:00 PM",
+    "emergency_24x7": false,
+    "teleconsultation": true,
+    "about": "",
+    "badges": [
+      "Verified Clinic",
+      "CardioSense Partner"
+    ]
+  },
+  {
+    "id": "DOC-002",
+    "name": "Dr. Chayan Vermani",
+    "qualification": "MD",
+    "specialty": "Cardiologist",
+    "hospital": "Yashoda Super Speciality Hospital",
+    "city": "Ghaziabad",
+    "address": "Motilal Nehru Marg, Ghaziabad",
+    "experience_years": 8,
+    "rating": 4.5,
+    
+    "consultation_fee": 350,
+    "phone": "098109 22042",
+    "email": "contact@hospital.org",
+    "available_days": [
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ],
+    "available_time": "09:00 AM - 05:00 PM",
+    "emergency_24x7": false,
+    "teleconsultation": true,
+    "about": "",
+    "badges": [
+      "Verified Clinic",
+      "CardioSense Partner"
+    ]
+  },
+  {
+    "id": "DOC-003",
+    "name": "Dr Rachit Saxena",
+    "qualification": "MD",
+    "specialty": "Cardio Thoracic and Vascular Surgery",
+    "hospital": "Yashoda Medicity",
+    "city": "Ghaziabad",
+    "address": "Martha Niwas, 577, Vijay Laxmi Pandit Marg, Ghaziabad, Up",
+    "experience_years": 16,
+    "rating": 4.7,
+    "reviews_count": 20,
+    "consultation_fee": 500,
+    "phone": "078383 88688",
+    "email": "contact@hospital.org",
+    "available_days": [
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ],
+    "available_time": "09:00 AM - 05:00 PM",
+    "emergency_24x7": false,
+    "teleconsultation": true,
+    "about": "",
+    "badges": [
+      "Verified Clinic",
+      "CardioSense Partner"
+    ]
+  },
+  {
+    "id": "DOC-004",
+    "name": "Dr Sanjiv Kumar Gupta",
+    "qualification": "DM-Cardiology",
+    "specialty": "Cardiologist",
+    "hospital": "MAX Hospital",
+    "city": "New Delhi",
+    "address": "Aditya Mega City, Ghaziabad, Uttar Pradesh 201014",
+    "experience_years": 18,
+    "rating": 4.8,
+    "reviews_count": 15,
+    "consultation_fee": 400,
+    "phone": "097174 24666",
+    "email": "contact@hospital.org",
+    "available_days": [
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ],
+    "available_time": "09:00 AM - 05:00 PM",
+    "emergency_24x7": false,
+    "teleconsultation": true,
+    "about": "",
+    "badges": [
+      "Verified Clinic",
+      "CardioSense Partner"
+    ]
+  }
+]

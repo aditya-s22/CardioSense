@@ -1,0 +1,27 @@
+{
+  "champion_model": "logistic_regression",
+  "algorithms_trained": [
+    "xgboost",
+    "logistic_regression",
+    "svm",
+    "random_forest",
+    "knn"
+  ],
+  "training_samples": 242,
+  "test_samples": 61,
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ]
+}

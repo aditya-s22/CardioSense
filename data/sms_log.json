@@ -1,0 +1,32 @@
+[
+  {
+    "to": "+919336903838",
+    "message": "CardioSense: Sorry, your appointment request CS-APT-5C8786 with Dr Rachit Saxena could not be accepted (not available). Please book another slot or doctor on CardioSense.",
+    "time": "2026-10-29 14:01:03",
+    "status": "simulated"
+  },
+  {
+    "to": "+917394022410",
+    "message": "CardioSense: Your appointment is CONFIRMED. Ref CS-APT-3A083D. Dr. Chayan Vermani, Yashoda Super Speciality Hospital. 2026-10-29 at 02:30 PM (In-Person Hospital Visit). Please arrive 15 min early and carry your reports.",
+    "time": "2026-10-28 23:51:51",
+    "status": "simulated"
+  },
+  {
+    "to": "+917394022410",
+    "message": "CardioSense: Sorry, your appointment request CS-APT-A5E34C with Dr. Chayan Vermani could not be accepted (Not available). Please book another slot or doctor on CardioSense.",
+    "time": "2026-10-28 23:47:03",
+    "status": "simulated"
+  },
+  {
+    "to": "+919532282488",
+    "message": "CardioSense: Sorry, your appointment request CS-APT-C5C41D with Dr. Chayan Vermani could not be accepted (not available). Please book another slot or doctor on CardioSense.",
+    "time": "2026-10-28 23:45:16",
+    "status": "simulated"
+  },
+  {
+    "to": "+919532282488",
+    "message": "CardioSense: Your appointment is CONFIRMED. Ref CS-APT-42061E. Dr. Krishan Yadav, Yatharth Hospital. 2026-10-29 at 04:30 PM (In-Person Hospital Visit). Please arrive 15 min early and carry your reports.",
+    "time": "2026-10-28 20:49:49",
+    "status": "simulated"
+  }
+]

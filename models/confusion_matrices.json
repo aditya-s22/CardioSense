@@ -1,0 +1,32 @@
+{
+  "xgboost": {
+    "tn": 30,
+    "fp": 3,
+    "fn": 8,
+    "tp": 20
+  },
+  "logistic_regression": {
+    "tn": 30,
+    "fp": 3,
+    "fn": 6,
+    "tp": 22
+  },
+  "svm": {
+    "tn": 31,
+    "fp": 2,
+    "fn": 7,
+    "tp": 21
+  },
+  "random_forest": {
+    "tn": 30,
+    "fp": 3,
+    "fn": 8,
+    "tp": 20
+  },
+  "knn": {
+    "tn": 30,
+    "fp": 3,
+    "fn": 9,
+    "tp": 19
+  }
+}

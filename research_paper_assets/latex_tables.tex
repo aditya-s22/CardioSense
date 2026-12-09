@@ -1,0 +1,101 @@
+% =============================================================================
+% CardioSense: Research Paper Tables for LaTeX / Overleaf
+% =============================================================================
+
+% --- TABLE I: GridSearchCV Hyperparameter Tuning Specifications ---
+\begin{table}[htbp]
+\centering
+\caption{GridSearchCV Hyperparameter Optimization Profiles Across Machine Learning Algorithms}
+\label{tab:hyperparameters}
+\begin{tabular}{p{3.2cm} p{5.5cm} p{5.0cm}}
+\hline
+\textbf{Algorithm} & \textbf{Hyperparameter Search Space} & \textbf{Optimal Parameter Configuration} \\
+\hline
+Logistic Regression & $C \in \{0.01, 0.1, 1.0, 5.0, 10.0\}$, Solver $\in \{\text{liblinear}, \text{lbfgs}\}$, Max Iter $= 1000$ & $C = 0.01$, Solver = \texttt{liblinear}, Max Iter $= 1000$ \\
+Support Vector Machine (SVM) & $C \in \{0.1, 1.0, 5.0, 10.0\}$, Kernel $\in \{\text{linear}, \text{rbf}\}$, $\gamma \in \{\text{scale}, \text{auto}\}$ & $C = 0.1$, Kernel = \texttt{rbf}, $\gamma = \text{auto}$ \\
+Random Forest & $N_{\text{trees}} \in \{50, 100, 200\}$, Depth $\in \{\text{None}, 4, 6, 8\}$, Criterion $\in \{\text{gini}, \text{entropy}\}$ & $N_{\text{trees}} = 200$, Depth $= 4$, Criterion = \texttt{gini}, Min Split $= 2$ \\
+XGBoost & $N_{\text{estimators}} \in \{50, 100, 150\}$, Depth $\in \{3, 4, 5\}$, $\eta \in \{0.01, 0.05, 0.1, 0.2\}$, Subsample $\in \{0.8, 1.0\}$ & $N_{\text{est}} = 100$, Depth $= 3$, $\eta = 0.05$, Subsample $= 0.8$, Objective = \texttt{logloss} \\
+K-Nearest Neighbors (KNN) & $k \in \{3, 5, 7, 9, 11, 15\}$, Metric $\in \{\text{euclidean}, \text{manhattan}\}$, Weights $\in \{\text{uniform}, \text{distance}\}$ & $k = 11$, Metric = \texttt{manhattan}, Weights = \texttt{uniform} \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- TABLE II: Stratified 5-Fold Cross-Validation Metrics ---
+\begin{table}[htbp]
+\centering
+\caption{Stratified 5-Fold Cross-Validation Performance (Mean $\pm$ Standard Deviation)}
+\label{tab:cross_validation}
+\begin{tabular}{lccccc}
+\hline
+\textbf{Algorithm} & \textbf{Accuracy (\%)} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1-Score (\%)} & \textbf{ROC-AUC} \\
+\hline
+XGBoost & 83.44 $\pm$ 4.81 & 84.07 $\pm$ 8.74 & 80.00 $\pm$ 8.43 & 81.48 $\pm$ 5.23 & 0.9103 $\pm$ 0.0398 \\
+Logistic Regression & 82.61 $\pm$ 3.51 & 85.59 $\pm$ 6.02 & 75.45 $\pm$ 10.98 & 79.50 $\pm$ 4.90 & 0.9086 $\pm$ 0.0462 \\
+Support Vector Machine (SVM) & 81.78 $\pm$ 4.37 & 87.79 $\pm$ 8.00 & 70.91 $\pm$ 10.98 & 77.69 $\pm$ 5.95 & 0.9028 $\pm$ 0.0467 \\
+Random Forest & 84.28 $\pm$ 3.18 & 84.54 $\pm$ 7.31 & 81.82 $\pm$ 9.53 & 82.49 $\pm$ 3.59 & 0.9133 $\pm$ 0.0365 \\
+K-Nearest Neighbors (KNN) & 83.05 $\pm$ 2.79 & 85.70 $\pm$ 6.37 & 76.36 $\pm$ 7.82 & 80.29 $\pm$ 3.45 & 0.9172 $\pm$ 0.0318 \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- TABLE III: Holdout Test Set Evaluation Metrics ---
+\begin{table}[htbp]
+\centering
+\caption{Comparative Performance Evaluation on Independent Holdout Test Set ($N = 61$)}
+\label{tab:test_metrics}
+\begin{tabular}{lcccccc}
+\hline
+\textbf{Algorithm} & \textbf{Accuracy (\%)} & \textbf{Precision (\%)} & \textbf{Sensitivity (\%)} & \textbf{Specificity (\%)} & \textbf{F1-Score} & \textbf{ROC-AUC} \\
+\hline
+XGBoost & 81.97 & 86.96 & 71.43 & 90.91 & 0.7843 & 0.9069 \\
+Logistic Regression & 85.25 & 88.00 & 78.57 & 90.91 & 0.8302 & 0.9156 \\
+Support Vector Machine (SVM) & 85.25 & 91.30 & 75.00 & 93.94 & 0.8235 & 0.9037 \\
+Random Forest & 81.97 & 86.96 & 71.43 & 90.91 & 0.7843 & 0.9123 \\
+K-Nearest Neighbors (KNN) & 80.33 & 86.36 & 67.86 & 90.91 & 0.7600 & 0.9172 \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- TABLE IV: Detailed Confusion Matrix Diagnostic Breakdown ---
+\begin{table}[htbp]
+\centering
+\caption{Diagnostic Matrix Statistics and Clinical Predictive Values}
+\label{tab:confusion_matrices}
+\begin{tabular}{lcccccccc}
+\hline
+\textbf{Algorithm} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{TN} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{PPV} & \textbf{NPV} \\
+\hline
+XGBoost & 20 & 3 & 8 & 30 & 71.4\% & 90.9\% & 87.0\% & 78.9\% \\
+Logistic Regression & 22 & 3 & 6 & 30 & 78.6\% & 90.9\% & 88.0\% & 83.3\% \\
+Support Vector Machine (SVM) & 21 & 2 & 7 & 31 & 75.0\% & 93.9\% & 91.3\% & 81.6\% \\
+Random Forest & 20 & 3 & 8 & 30 & 71.4\% & 90.9\% & 87.0\% & 78.9\% \\
+K-Nearest Neighbors (KNN) & 19 & 3 & 9 & 30 & 67.9\% & 90.9\% & 86.4\% & 76.9\% \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- TABLE V: SHAP Global Feature Importance Ranking ---
+\begin{table}[htbp]
+\centering
+\caption{SHAP Feature Attribution Hierarchy and Clinical Risk Modulation}
+\label{tab:shap_importance}
+\begin{tabular}{clccl}
+\hline
+\textbf{Rank} & \textbf{Biomarker} & \textbf{Symbol} & \textbf{Mean $|$SHAP$|$} & \textbf{Primary Clinical Risk Direction} \\
+\hline
+1 & Chest Pain Type & \texttt{cp} & 0.7310 & Lower values or abnormal findings elevate cardiovascular risk \\
+2 & Major Vessels Colored by Fluoroscopy & \texttt{ca} & 0.6926 & Higher values typically elevate cardiovascular risk \\
+3 & Thalassemia Heart Defect & \texttt{thal} & 0.6565 & Higher values typically elevate cardiovascular risk \\
+4 & ST Depression (Oldpeak) & \texttt{oldpeak} & 0.4031 & Higher values typically elevate cardiovascular risk \\
+5 & Slope of Peak Exercise ST Segment & \texttt{slope} & 0.3375 & Lower values or abnormal findings elevate cardiovascular risk \\
+6 & Gender & \texttt{sex} & 0.2755 & Higher values typically elevate cardiovascular risk \\
+7 & Maximum Heart Rate Achieved & \texttt{thalach} & 0.2674 & Lower values or abnormal findings elevate cardiovascular risk \\
+8 & Serum Cholesterol & \texttt{chol} & 0.2417 & Higher values typically elevate cardiovascular risk \\
+9 & Exercise Induced Angina & \texttt{exang} & 0.2328 & Higher values typically elevate cardiovascular risk \\
+10 & Age & \texttt{age} & 0.2174 & Higher values typically elevate cardiovascular risk \\
+11 & Resting Blood Pressure & \texttt{trestbps} & 0.1086 & Higher values typically elevate cardiovascular risk \\
+12 & Resting Electrocardiographic Results & \texttt{restecg} & 0.0831 & Lower values or abnormal findings elevate cardiovascular risk \\
+13 & Fasting Blood Sugar > 120 mg/dl & \texttt{fbs} & 0.0042 & Lower values or abnormal findings elevate cardiovascular risk \\
+\hline
+\end{tabular}
+\end{table}

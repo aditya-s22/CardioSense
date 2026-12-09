@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+
+{% block title %}ML Algorithms, GridSearchCV & Cross-Validation Benchmarks | CardioSense{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- Header Section -->
+    <div class="border-b border-slate-200 pb-6">
+        <div class="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-cardio-600 mb-1">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Rigorous Machine Learning Validation</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">Model Benchmarks, GridSearchCV & Cross-Validation</h1>
+        <p class="text-sm text-slate-600 mt-1">
+            Comparative performance analytics of XGBoost, Logistic Regression, SVM, Random Forest, and KNN across 5-fold cross-validation and independent test evaluation.
+        </p>
+    </div>
+
+    <!-- Comparative Visualizations (Chart.js) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Performance Bar Chart -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex justify-between items-center">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Metric Comparison</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">Multi-Algorithm Performance Benchmark</h3>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Test Set</span>
+            </div>
+            <div class="h-72">
+                <canvas id="benchmarkBarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- ROC Curves Chart -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex justify-between items-center">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Diagnostic Discrimination</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">Receiver Operating Characteristic (ROC)</h3>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">AUC > 0.90</span>
+            </div>
+            <div class="h-72">
+                <canvas id="rocCurvesChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stratified 5-Fold Cross-Validation Results Table -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+        <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cardio-600">Cross-Validation Analytics</span>
+            <h2 class="text-xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">Stratified 5-Fold Cross-Validation Metrics (Mean &plusmn; Std Dev)</h2>
+            <p class="text-xs text-slate-500 mt-1">Cross-validation guarantees generalizability and guards against sampling variance and overfitting.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200">
+                    <tr>
+                        <th class="py-3 px-4 font-bold">Algorithm</th>
+                        <th class="py-3 px-4 font-bold">CV Accuracy</th>
+                        <th class="py-3 px-4 font-bold">CV Precision</th>
+                        <th class="py-3 px-4 font-bold">CV Recall</th>
+                        <th class="py-3 px-4 font-bold">CV F1-Score</th>
+                        <th class="py-3 px-4 font-bold">CV ROC-AUC</th>
+                        <th class="py-3 px-4 font-bold">Tuning Method</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-medium">
+                    {% for name, cv in benchmarks.cv_results.items() %}
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3.5 px-4 font-extrabold text-slate-900 capitalize flex items-center">
+                            {% if name == 'xgboost' %}<i class="fa-solid fa-bolt text-amber-500 mr-2"></i>{% endif %}
+                            {% if name == 'logistic_regression' %}<i class="fa-solid fa-chart-line text-blue-500 mr-2"></i>{% endif %}
+                            {% if name == 'svm' %}<i class="fa-solid fa-shapes text-indigo-500 mr-2"></i>{% endif %}
+                            {% if name == 'random_forest' %}<i class="fa-solid fa-tree text-emerald-500 mr-2"></i>{% endif %}
+                            {% if name == 'knn' %}<i class="fa-solid fa-circle-nodes text-purple-500 mr-2"></i>{% endif %}
+                            {{ name.replace('_', ' ') }}
+                        </td>
+                        <td class="py-3.5 px-4">{{ (cv.accuracy_mean * 100)|round(1) }}% &plusmn; {{ (cv.accuracy_std * 100)|round(1) }}%</td>
+                        <td class="py-3.5 px-4">{{ (cv.precision_mean * 100)|round(1) }}% &plusmn; {{ (cv.precision_std * 100)|round(1) }}%</td>
+                        <td class="py-3.5 px-4">{{ (cv.recall_mean * 100)|round(1) }}% &plusmn; {{ (cv.recall_std * 100)|round(1) }}%</td>
+                        <td class="py-3.5 px-4">{{ (cv.f1_mean * 100)|round(1) }}% &plusmn; {{ (cv.f1_std * 100)|round(1) }}%</td>
+                        <td class="py-3.5 px-4 text-cardio-600 font-bold">{{ cv.roc_auc_mean }} &plusmn; {{ cv.roc_auc_std }}</td>
+                        <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">GridSearchCV</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- GridSearchCV Hyperparameter Tuning Details Cards -->
+    <div class="space-y-6">
+        <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cardio-600">Optimization Parameter Spaces</span>
+            <h2 class="text-xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">GridSearchCV Hyperparameter Optimization Profiles</h2>
+            <p class="text-xs text-slate-500 mt-1">Exact parameter configurations searched and optimal hyperparameters selected via exhaustive cross-validation.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for name, params in benchmarks.best_params.items() %}
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+                <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+                    <h3 class="text-base font-extrabold text-slate-900 capitalize flex items-center">
+                        {% if name == 'xgboost' %}<i class="fa-solid fa-bolt text-amber-500 mr-2"></i>{% endif %}
+                        {% if name == 'logistic_regression' %}<i class="fa-solid fa-chart-line text-blue-500 mr-2"></i>{% endif %}
+                        {% if name == 'svm' %}<i class="fa-solid fa-shapes text-indigo-500 mr-2"></i>{% endif %}
+                        {% if name == 'random_forest' %}<i class="fa-solid fa-tree text-emerald-500 mr-2"></i>{% endif %}
+                        {% if name == 'knn' %}<i class="fa-solid fa-circle-nodes text-purple-500 mr-2"></i>{% endif %}
+                        {{ name.replace('_', ' ') }}
+                    </h3>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800">Best Estimator</span>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                    <div class="text-[10px] uppercase font-bold text-slate-400">Optimal Hyperparameters:</div>
+                    {% for p_key, p_val in params.items() %}
+                    <div class="flex justify-between py-1 px-2 rounded-lg bg-slate-50 border border-slate-100">
+                        <span class="font-mono text-slate-600">{{ p_key }}:</span>
+                        <strong class="font-mono text-cardio-700">{{ p_val }}</strong>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Confusion Matrix Visualizer -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+        <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cardio-600">Classification Matrices</span>
+            <h2 class="text-xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">Holdout Test Set Confusion Matrices</h2>
+            <p class="text-xs text-slate-500 mt-1">Select an algorithm to visualize True Negatives, False Positives, False Negatives, and True Positives.</p>
+        </div>
+
+        <!-- Model Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-100 pb-3">
+            {% for name in benchmarks.test_metrics.keys() %}
+            <button type="button" onclick="showConfusionMatrix('{{ name }}')" id="cm-tab-{{ name }}" class="cm-tab px-3 py-1.5 rounded-xl text-xs font-bold transition-colors {% if loop.first %}bg-cardio-600 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+                {{ name.replace('_', ' ').title() }}
+            </button>
+            {% endfor %}
+        </div>
+
+        <!-- Interactive CM Grid -->
+        <div class="max-w-md mx-auto grid grid-cols-2 gap-4 text-center py-4">
+            <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">True Negatives (TN)</div>
+                <div class="text-3xl font-black text-emerald-700 mt-2" id="cm-tn">-</div>
+                <div class="text-[10px] text-emerald-600 mt-1">Correctly Predicted Healthy</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-rose-50 border border-rose-200">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-rose-800">False Positives (FP)</div>
+                <div class="text-3xl font-black text-rose-700 mt-2" id="cm-fp">-</div>
+                <div class="text-[10px] text-rose-600 mt-1">Type I Error (False Alarm)</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-amber-50 border border-amber-200">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800">False Negatives (FN)</div>
+                <div class="text-3xl font-black text-amber-700 mt-2" id="cm-fn">-</div>
+                <div class="text-[10px] text-amber-600 mt-1">Type II Error (Missed Disease)</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-cardio-50 border border-cardio-200">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-cardio-800">True Positives (TP)</div>
+                <div class="text-3xl font-black text-cardio-700 mt-2" id="cm-tp">-</div>
+                <div class="text-[10px] text-cardio-600 mt-1">Correctly Identified Disease</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const testMetrics = {{ benchmarks.test_metrics|tojson }};
+    const rocData = {{ benchmarks.roc_data|tojson }};
+    const confusionMatrices = {{ benchmarks.confusion_matrices|tojson }};
+
+    // 1. Benchmark Bar Chart
+    const barCtx = document.getElementById('benchmarkBarChart').getContext('2d');
+    const models = Object.keys(testMetrics);
+    const labels = models.map(m => m.replace('_', ' ').toUpperCase());
+
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Accuracy (%)',
+                    data: models.map(m => (testMetrics[m].accuracy * 100).toFixed(1)),
+                    backgroundColor: '#e11d48'
+                },
+                {
+                    label: 'Precision (%)',
+                    data: models.map(m => (testMetrics[m].precision * 100).toFixed(1)),
+                    backgroundColor: '#3b82f6'
+                },
+                {
+                    label: 'Recall (%)',
+                    data: models.map(m => (testMetrics[m].recall * 100).toFixed(1)),
+                    backgroundColor: '#10b981'
+                },
+                {
+                    label: 'F1-Score (%)',
+                    data: models.map(m => (testMetrics[m].f1 * 100).toFixed(1)),
+                    backgroundColor: '#8b5cf6'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    min: 60,
+                    max: 100,
+                    ticks: { callback: val => val + '%' }
+                }
+            },
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // 2. ROC Curves Chart
+    const rocCtx = document.getElementById('rocCurvesChart').getContext('2d');
+    const colors = {
+        xgboost: '#f59e0b',
+        logistic_regression: '#3b82f6',
+        svm: '#6366f1',
+        random_forest: '#10b981',
+        knn: '#a855f7'
+    };
+
+    const rocDatasets = Object.keys(rocData).map(name => {
+        const d = rocData[name];
+        const points = d.fpr.map((fpr, i) => ({ x: fpr, y: d.tpr[i] }));
+        return {
+            label: `${name.replace('_', ' ').toUpperCase()} (AUC: ${d.auc})`,
+            data: points,
+            borderColor: colors[name] || '#e11d48',
+            borderWidth: 2,
+            pointRadius: 2,
+            tension: 0.1
+        };
+    });
+
+    // Add 45 degree chance diagonal
+    rocDatasets.push({
+        label: 'Random Guess (AUC: 0.50)',
+        data: [{x: 0, y: 0}, {x: 1, y: 1}],
+        borderColor: '#94a3b8',
+        borderDash: [5, 5],
+        borderWidth: 1.5,
+        pointRadius: 0
+    });
+
+    new Chart(rocCtx, {
+        type: 'line',
+        data: { datasets: rocDatasets },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    type: 'linear',
+                    min: 0,
+                    max: 1,
+                    title: { display: true, text: 'False Positive Rate (1 - Specificity)' }
+                },
+                y: {
+                    min: 0,
+                    max: 1,
+                    title: { display: true, text: 'True Positive Rate (Sensitivity / Recall)' }
+                }
+            },
+            plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+            }
+        }
+    });
+
+    // 3. Confusion Matrix Switcher
+    function showConfusionMatrix(modelName) {
+        document.querySelectorAll('.cm-tab').forEach(b => {
+            b.classList.remove('bg-cardio-600', 'text-white');
+            b.classList.add('bg-slate-100', 'text-slate-600');
+        });
+        const activeTab = document.getElementById(`cm-tab-${modelName}`);
+        if (activeTab) {
+            activeTab.classList.remove('bg-slate-100', 'text-slate-600');
+            activeTab.classList.add('bg-cardio-600', 'text-white');
+        }
+
+        const cm = confusionMatrices[modelName];
+        if (cm) {
+            document.getElementById('cm-tn').textContent = cm.tn;
+            document.getElementById('cm-fp').textContent = cm.fp;
+            document.getElementById('cm-fn').textContent = cm.fn;
+            document.getElementById('cm-tp').textContent = cm.tp;
+        }
+    }
+
+    // Initialize with first model
+    const initialModel = Object.keys(confusionMatrices)[0];
+    if (initialModel) showConfusionMatrix(initialModel);
+</script>
+{% endblock %}

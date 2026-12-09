@@ -1,0 +1,112 @@
+{
+  "feature_importance": {
+    "cp": 0.731,
+    "ca": 0.6926,
+    "thal": 0.6565,
+    "oldpeak": 0.4031,
+    "slope": 0.3375,
+    "sex": 0.2755,
+    "thalach": 0.2674,
+    "chol": 0.2417,
+    "exang": 0.2328,
+    "age": 0.2174,
+    "trestbps": 0.1086,
+    "restecg": 0.0831,
+    "fbs": 0.0042
+  },
+  "feature_details": {
+    "age": {
+      "importance_rank": 10,
+      "mean_shap": 0.2174,
+      "direction_summary": "Higher values typically elevate cardiovascular risk",
+      "positive_impact_ratio": 0.41,
+      "negative_impact_ratio": 0.59
+    },
+    "sex": {
+      "importance_rank": 6,
+      "mean_shap": 0.2755,
+      "direction_summary": "Higher values typically elevate cardiovascular risk",
+      "positive_impact_ratio": 0.74,
+      "negative_impact_ratio": 0.26
+    },
+    "cp": {
+      "importance_rank": 1,
+      "mean_shap": 0.731,
+      "direction_summary": "Lower values or abnormal findings elevate cardiovascular risk",
+      "positive_impact_ratio": 0.44,
+      "negative_impact_ratio": 0.56
+    },
+    "trestbps": {
+      "importance_rank": 11,
+      "mean_shap": 0.1086,
+      "direction_summary": "Higher values typically elevate cardiovascular risk",
+      "positive_impact_ratio": 0.7,
+      "negative_impact_ratio": 0.3
+    },
+    "chol": {
+      "importance_rank": 8,
+      "mean_shap": 0.2417,
+      "direction_summary": "Higher values typically elevate cardiovascular risk",
+      "positive_impact_ratio": 0.54,
+      "negative_impact_ratio": 0.46
+    },
+    "fbs": {
+      "importance_rank": 13,
+      "mean_shap": 0.0042,
+      "direction_summary": "Lower values or abnormal findings elevate cardiovascular risk",
+      "positive_impact_ratio": 0.89,
+      "negative_impact_ratio": 0.11
+    },
+    "restecg": {
+      "importance_rank": 12,
+      "mean_shap": 0.0831,
+      "direction_summary": "Lower values or abnormal findings elevate cardiovascular risk",
+      "positive_impact_ratio": 0.52,
+      "negative_impact_ratio": 0.48
+    },
+    "thalach": {
+      "importance_rank": 7,
+      "mean_shap": 0.2674,
+      "direction_summary": "Lower values or abnormal findings elevate cardiovascular risk",
+      "positive_impact_ratio": 0.56,
+      "negative_impact_ratio": 0.44
+    },
+    "exang": {
+      "importance_rank": 9,
+      "mean_shap": 0.2328,
+      "direction_summary": "Higher values typically elevate cardiovascular risk",
+      "positive_impact_ratio": 0.26,
+      "negative_impact_ratio": 0.74
+    },
+    "oldpeak": {
+      "importance_rank": 4,
+      "mean_shap": 0.4031,
+      "direction_summary": "Higher values typically elevate cardiovascular risk",
+      "positive_impact_ratio": 0.43,
+      "negative_impact_ratio": 0.57
+    },
+    "slope": {
+      "importance_rank": 5,
+      "mean_shap": 0.3375,
+      "direction_summary": "Lower values or abnormal findings elevate cardiovascular risk",
+      "positive_impact_ratio": 0.51,
+      "negative_impact_ratio": 0.49
+    },
+    "ca": {
+      "importance_rank": 2,
+      "mean_shap": 0.6926,
+      "direction_summary": "Higher values typically elevate cardiovascular risk",
+      "positive_impact_ratio": 0.49,
+      "negative_impact_ratio": 0.51
+    },
+    "thal": {
+      "importance_rank": 3,
+      "mean_shap": 0.6565,
+      "direction_summary": "Higher values typically elevate cardiovascular risk",
+      "positive_impact_ratio": 0.34,
+      "negative_impact_ratio": 0.66
+    }
+  },
+  "base_value": -0.1863,
+  "explainer_model": "xgboost"
+}

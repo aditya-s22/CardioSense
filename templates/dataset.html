@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Dataset Explorer & Clinical Attributes | CardioSense{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- Header Section -->
+    <div class="border-b border-slate-200 pb-6">
+        <div class="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-cardio-600 mb-1">
+            <i class="fa-solid fa-database"></i>
+            <span>Cardiovascular Clinical Data Repository</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">UCI Cleveland Heart Disease Dataset</h1>
+        <p class="text-sm text-slate-600 mt-1">
+            Standard global benchmark repository for cardiovascular diagnostic modeling featuring 13 multimodal clinical and angiographic features.
+        </p>
+    </div>
+
+    <!-- Cohort Summary Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">Total Patient Records</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">{{ summary.total_samples }}</div>
+            <div class="text-[10px] text-slate-400 mt-1">Validated Clinical Records</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">Diagnostic Features</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">{{ summary.num_features }}</div>
+            <div class="text-[10px] text-slate-400 mt-1">Biomarkers & Angiography</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">Confirmed CAD (Target=1)</div>
+            <div class="text-2xl font-black text-rose-600 mt-1">{{ summary.disease_cases }}</div>
+            <div class="text-[10px] text-rose-500 font-semibold mt-1">{{ summary.disease_rate }}% Prevalence</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">Normal / Healthy (Target=0)</div>
+            <div class="text-2xl font-black text-emerald-600 mt-1">{{ summary.healthy_cases }}</div>
+            <div class="text-[10px] text-emerald-500 font-semibold mt-1">Negative Control Cases</div>
+        </div>
+    </div>
+
+    <!-- Feature Dictionary & Distribution Table -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+        <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cardio-600">Clinical Data Dictionary</span>
+            <h2 class="text-xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">Diagnostic Feature Specifications & Summary Distributions</h2>
+            <p class="text-xs text-slate-500 mt-1">Full statistical profiles across the patient cohort (Mean, Standard Deviation, Min, Median, Max).</p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200">
+                    <tr>
+                        <th class="py-3 px-4 font-bold">Code</th>
+                        <th class="py-3 px-4 font-bold">Feature Name</th>
+                        <th class="py-3 px-4 font-bold">Units / Encoding</th>
+                        <th class="py-3 px-4 font-bold">Mean &plusmn; Std</th>
+                        <th class="py-3 px-4 font-bold">Min</th>
+                        <th class="py-3 px-4 font-bold">Median</th>
+                        <th class="py-3 px-4 font-bold">Max</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-medium">
+                    {% for feat in feature_names %}
+                    {% set meta = summary.feature_metadata.get(feat, {}) %}
+                    {% set stat = summary.feature_stats.get(feat, {}) %}
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3 px-4 font-mono font-bold text-cardio-700">{{ feat }}</td>
+                        <td class="py-3 px-4 font-bold text-slate-900">{{ meta.label or feat }}</td>
+                        <td class="py-3 px-4 text-slate-500 font-mono text-[11px]">{{ meta.unit }}</td>
+                        <td class="py-3 px-4">{{ stat.mean }} &plusmn; {{ stat.std }}</td>
+                        <td class="py-3 px-4 font-mono text-slate-600">{{ stat.min }}</td>
+                        <td class="py-3 px-4 font-mono text-slate-600">{{ stat.median }}</td>
+                        <td class="py-3 px-4 font-mono text-slate-600">{{ stat.max }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Sample Data Records Table -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+        <div class="flex justify-between items-center">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cardio-600">Cohort Inspection</span>
+                <h2 class="text-xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">Sample Clinical Patient Records</h2>
+                <p class="text-xs text-slate-500 mt-1">Preview of first 15 records in the processed Cleveland dataset.</p>
+            </div>
+            <a href="{{ url_for('predict_page') }}" class="px-3 py-1.5 rounded-xl text-xs font-bold text-cardio-600 bg-rose-50 hover:bg-rose-100 transition-colors">
+                Run Inference On New Patient <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200 font-mono">
+                    <tr>
+                        <th class="py-3 px-3">#</th>
+                        {% for col in feature_names %}
+                        <th class="py-3 px-3">{{ col }}</th>
+                        {% endfor %}
+                        <th class="py-3 px-3 font-bold text-cardio-700">target</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
+                    {% for row in sample_data %}
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-2.5 px-3 text-slate-400 font-sans">{{ loop.index }}</td>
+                        {% for col in feature_names %}
+                        <td class="py-2.5 px-3 text-slate-700">{{ row[col] }}</td>
+                        {% endfor %}
+                        <td class="py-2.5 px-3">
+                            {% if row['target'] == 1 %}
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">1 (CAD)</span>
+                            {% else %}
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">0 (Normal)</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

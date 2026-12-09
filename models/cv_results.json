@@ -1,0 +1,62 @@
+{
+  "xgboost": {
+    "accuracy_mean": 0.8344,
+    "accuracy_std": 0.0481,
+    "precision_mean": 0.8407,
+    "precision_std": 0.0874,
+    "recall_mean": 0.8,
+    "recall_std": 0.0843,
+    "f1_mean": 0.8148,
+    "f1_std": 0.0523,
+    "roc_auc_mean": 0.9103,
+    "roc_auc_std": 0.0398
+  },
+  "logistic_regression": {
+    "accuracy_mean": 0.8261,
+    "accuracy_std": 0.0351,
+    "precision_mean": 0.8559,
+    "precision_std": 0.0602,
+    "recall_mean": 0.7545,
+    "recall_std": 0.1098,
+    "f1_mean": 0.795,
+    "f1_std": 0.049,
+    "roc_auc_mean": 0.9086,
+    "roc_auc_std": 0.0462
+  },
+  "svm": {
+    "accuracy_mean": 0.8178,
+    "accuracy_std": 0.0437,
+    "precision_mean": 0.8779,
+    "precision_std": 0.08,
+    "recall_mean": 0.7091,
+    "recall_std": 0.1098,
+    "f1_mean": 0.7769,
+    "f1_std": 0.0595,
+    "roc_auc_mean": 0.9028,
+    "roc_auc_std": 0.0467
+  },
+  "random_forest": {
+    "accuracy_mean": 0.8428,
+    "accuracy_std": 0.0318,
+    "precision_mean": 0.8454,
+    "precision_std": 0.0731,
+    "recall_mean": 0.8182,
+    "recall_std": 0.0953,
+    "f1_mean": 0.8249,
+    "f1_std": 0.0359,
+    "roc_auc_mean": 0.9133,
+    "roc_auc_std": 0.0365
+  },
+  "knn": {
+    "accuracy_mean": 0.8305,
+    "accuracy_std": 0.0279,
+    "precision_mean": 0.857,
+    "precision_std": 0.0637,
+    "recall_mean": 0.7636,
+    "recall_std": 0.0782,
+    "f1_mean": 0.8029,
+    "f1_std": 0.0345,
+    "roc_auc_mean": 0.9172,
+    "roc_auc_std": 0.0318
+  }
+}

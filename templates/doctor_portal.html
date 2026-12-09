@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}Doctor Portal | CardioSense{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+{% if not doctor %}
+    <!-- ================= LOGIN ================= -->
+    <div class="max-w-md mx-auto bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm space-y-5 mt-10">
+        <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cardio-600">Doctor Portal</span>
+            <h1 class="text-2xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">Sign in to manage appointments</h1>
+            <p class="text-xs text-slate-500 mt-1">Select your profile and enter your portal PIN (default: last 4 digits of your registered phone).</p>
+        </div>
+        <div class="space-y-3">
+            <select id="login-doctor" class="w-full px-3 py-3 rounded-xl border border-slate-200 text-sm bg-white">
+                {% for d in doctors %}
+                <option value="{{ d.id }}">{{ d.name }} — {{ d.hospital }}</option>
+                {% endfor %}
+            </select>
+            <input id="login-pin" type="password" inputmode="numeric" placeholder="Portal PIN"
+                   class="w-full px-3 py-3 rounded-xl border border-slate-200 text-sm" onkeydown="if(event.key==='Enter')doctorLogin()">
+            <button onclick="doctorLogin()" class="w-full py-3 rounded-xl font-bold text-white bg-cardio-600 hover:bg-cardio-700 transition-colors">
+                <i class="fa-solid fa-right-to-bracket mr-2"></i> Sign In
+            </button>
+        </div>
+    </div>
+{% else %}
+    <!-- ================= DASHBOARD ================= -->
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-slate-200 pb-6">
+        <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cardio-600">Doctor Portal</span>
+            <h1 class="text-3xl font-extrabold text-slate-900 font-['Plus_Jakarta_Sans']">{{ doctor.name }}</h1>
+            <p class="text-sm text-slate-600 mt-1">{{ doctor.specialty }} · {{ doctor.hospital }}, {{ doctor.city }}</p>
+        </div>
+        <button onclick="doctorLogout()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50">
+            <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Sign out
+        </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm"><div class="text-xs text-slate-500 font-medium">Pending</div><div id="stat-pending" class="text-2xl font-black text-amber-500 mt-1">0</div></div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm"><div class="text-xs text-slate-500 font-medium">Confirmed</div><div id="stat-confirmed" class="text-2xl font-black text-emerald-600 mt-1">0</div></div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm"><div class="text-xs text-slate-500 font-medium">Rejected</div><div id="stat-rejected" class="text-2xl font-black text-rose-600 mt-1">0</div></div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm"><div class="text-xs text-slate-500 font-medium">Total</div><div id="stat-total" class="text-2xl font-black text-slate-900 mt-1">0</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-2" id="tabs">
+        <button data-tab="Pending"   class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold">Pending</button>
+        <button data-tab="Confirmed" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold">Confirmed</button>
+        <button data-tab="Rejected"  class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold">Rejected</button>
+        <button data-tab="All"       class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold">All</button>
+    </div>
+
+    <div id="appointment-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    <div id="empty-state" class="hidden text-center py-16 text-slate-400 text-sm">
+        <i class="fa-regular fa-calendar-xmark text-3xl mb-3 block"></i> No appointments in this category.
+    </div>
+
+    <!-- Reject modal -->
+    <div id="reject-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-md space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900">Reject appointment</h3>
+            <p class="text-xs text-slate-500">The patient will receive an SMS with your reason.</p>
+            <textarea id="reject-note" rows="3" placeholder="Reason (e.g. Not available on this date, please rebook)"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeReject()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100">Cancel</button>
+                <button onclick="confirmReject()" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700">Reject &amp; notify</button>
+            </div>
+        </div>
+    </div>
+{% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function doctorLogin() {
+    const res = await fetch('/api/doctor/login', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({doctor_id: document.getElementById('login-doctor').value, pin: document.getElementById('login-pin').value})
+    });
+    const data = await res.json();
+    if (data.success) location.reload(); else showToast(data.error || 'Login failed', 'error');
+}
+async function doctorLogout() {
+    await fetch('/api/doctor/logout', {method: 'POST'});
+    location.reload();
+}
+</script>
+
+{% if doctor %}
+<script>
+let ALL = [];
+let activeTab = 'Pending';
+let rejectTarget = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const badge = {
+    Pending:   'bg-amber-100 text-amber-800',
+    Confirmed: 'bg-emerald-100 text-emerald-800',
+    Rejected:  'bg-rose-100 text-rose-800'
+};
+
+async function loadAppointments() {
+    const res = await fetch('/api/doctor/appointments');
+    if (res.status === 401) { location.reload(); return; }
+    const data = await res.json();
+    ALL = data.appointments || [];
+    render();
+}
+
+function render() {
+    const count = s => ALL.filter(a => a.status === s).length;
+    document.getElementById('stat-pending').textContent = count('Pending');
+    document.getElementById('stat-confirmed').textContent = count('Confirmed');
+    document.getElementById('stat-rejected').textContent = count('Rejected');
+    document.getElementById('stat-total').textContent = ALL.length;
+
+    document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b.dataset.tab === activeTab;
+        b.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold ' +
+            (on ? 'bg-cardio-600 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50');
+    });
+
+    const items = activeTab === 'All' ? ALL : ALL.filter(a => a.status === activeTab);
+    document.getElementById('empty-state').classList.toggle('hidden', items.length > 0);
+
+    document.getElementById('appointment-list').innerHTML = items.map(a => {
+        const tel = esc(a.patient_phone);
+        const actions = a.status === 'Pending' ? `
+            <button onclick="respond('${esc(a.booking_id)}','accept')" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700"><i class="fa-solid fa-check mr-1.5"></i>Accept</button>
+            <button onclick="openReject('${esc(a.booking_id)}')" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700"><i class="fa-solid fa-xmark mr-1.5"></i>Reject</button>` : '';
+        const smsLine = a.sms_status ? `<div class="text-[11px] text-slate-400 mt-2"><i class="fa-solid fa-message mr-1"></i> Patient SMS: ${esc(a.sms_status)}${a.doctor_note ? ' · Note: ' + esc(a.doctor_note) : ''}</div>` : '';
+        return `
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+            <div class="flex justify-between items-start">
+                <div>
+                    <div class="text-lg font-extrabold text-slate-900">${esc(a.patient_name)}</div>
+                    <div class="text-[11px] font-mono text-slate-400">${esc(a.booking_id)}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${badge[a.status] || 'bg-slate-100 text-slate-700'}">${esc(a.status)}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-600">
+                <div><i class="fa-solid fa-calendar mr-1.5 text-cardio-600"></i>${esc(a.appointment_date)}</div>
+                <div><i class="fa-solid fa-clock mr-1.5 text-cardio-600"></i>${esc(a.appointment_time)}</div>
+                <div class="col-span-2"><i class="fa-solid fa-stethoscope mr-1.5 text-cardio-600"></i>${esc(a.consultation_type)}</div>
+                <div class="col-span-2"><i class="fa-solid fa-phone mr-1.5 text-cardio-600"></i>${tel || '—'} ${a.patient_email ? ' · ' + esc(a.patient_email) : ''}</div>
+                <div class="col-span-2"><i class="fa-solid fa-heart-pulse mr-1.5 text-cardio-600"></i>AI risk score: <b>${esc(a.patient_risk_score)}</b></div>
+            </div>
+            <div class="text-xs bg-slate-50 rounded-xl p-3 text-slate-600"><b>Symptoms / notes:</b> ${esc(a.symptoms_notes)}</div>
+            <div class="flex gap-2">
+                ${tel ? `<a href="tel:${tel}" class="px-4 py-2.5 rounded-xl text-sm font-bold text-blue-700 bg-blue-50 hover:bg-blue-100"><i class="fa-solid fa-phone mr-1.5"></i>Call patient</a>` : ''}
+                ${actions}
+            </div>
+            ${smsLine}
+        </div>`;
+    }).join('');
+}
+
+async function respond(id, action, note = '') {
+    const res = await fetch(`/api/doctor/appointments/${id}/${action}`, {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({note})
+    });
+    const data = await res.json();
+    if (!data.success) { showToast(data.error || 'Action failed', 'error'); return; }
+    const sms = data.booking.sms_status;
+    showToast(action === 'accept'
+        ? `Appointment confirmed. Patient SMS: ${sms}`
+        : `Appointment rejected. Patient SMS: ${sms}`, 'success');
+    loadAppointments();
+}
+
+function openReject(id) { rejectTarget = id; document.getElementById('reject-note').value = ''; document.getElementById('reject-modal').classList.remove('hidden'); }
+function closeReject() { document.getElementById('reject-modal').classList.add('hidden'); rejectTarget = null; }
+function confirmReject() {
+    const note = document.getElementById('reject-note').value;
+    const id = rejectTarget;
+    closeReject();
+    respond(id, 'reject', note);
+}
+
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { activeTab = b.dataset.tab; render(); }));
+loadAppointments();
+setInterval(loadAppointments, 30000);   // auto-refresh for new bookings
+</script>
+{% endif %}
+{% endblock %}

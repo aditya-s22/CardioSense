@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+
+{% block title %}CardioSense | Intelligent Heart Disease Prediction Framework{% endblock %}
+
+{% block content %}
+<div class="space-y-12 pb-12">
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-b from-rose-50/60 via-slate-50 to-slate-50 border-b border-slate-200/60 pt-16 pb-28 lg:pt-20 lg:pb-36 min-h-[620px] lg:min-h-[680px] flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Hero Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-rose-100/80 border border-rose-200 text-cardio-800 text-xs font-semibold">
+                        
+                    </div> -->
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight font-['Plus_Jakarta_Sans'] leading-[1.15]">
+                        Intelligent Heart Disease <span class="text-transparent bg-clip-text bg-gradient-to-r from-cardio-600 to-rose-600">Prediction</span> & Care
+                    </h1>
+
+                    <!-- <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        A clinical machine learning framework integrating <strong>XGBoost, Logistic Regression, SVM, Random Forest, and KNN</strong>, optimized through <strong>GridSearchCV hyperparameter tuning</strong>, validated with <strong>Stratified Cross-Validation</strong>, and interpreted using <strong>SHAP explainable AI</strong>. Directly connected to a verified <strong>Nearby Doctors & Hospitals</strong> cardiology network.
+                    </p> -->
+
+                    <!-- Algorithm Badges -->
+                    <!-- <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 shadow-sm text-slate-700 flex items-center">
+                            <i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i> XGBoost
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 shadow-sm text-slate-700 flex items-center">
+                            <i class="fa-solid fa-chart-line text-blue-500 mr-1.5"></i> Logistic Regression
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 shadow-sm text-slate-700 flex items-center">
+                            <i class="fa-solid fa-shapes text-indigo-500 mr-1.5"></i> SVM
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 shadow-sm text-slate-700 flex items-center">
+                            <i class="fa-solid fa-tree text-emerald-500 mr-1.5"></i> Random Forest
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 shadow-sm text-slate-700 flex items-center">
+                            <i class="fa-solid fa-circle-nodes text-purple-500 mr-1.5"></i> KNN
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 border border-rose-200 text-cardio-700 flex items-center">
+                            <i class="fa-solid fa-brain mr-1.5"></i> SHAP XAI
+                        </span>
+                    </div> -->
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="{{ url_for('predict_page') }}" class="px-6 py-3.5 rounded-xl text-base font-bold text-white bg-gradient-to-r from-cardio-600 to-rose-600 hover:from-cardio-700 hover:to-rose-700 shadow-lg shadow-cardio-600/30 transition-all hover:scale-[1.02] flex items-center">
+                            <i class="fa-solid fa-heart-pulse mr-2.5 text-lg"></i> Run Patient Risk Assessment
+                        </a>
+                        <a href="{{ url_for('doctors_page') }}" class="px-6 py-3.5 rounded-xl text-base font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition-all hover:border-cardio-500 flex items-center">
+                            <i class="fa-solid fa-hospital-user mr-2.5 text-cardio-600 text-lg"></i> Find Nearby Doctors
+                        </a>
+                    </div>
+                </div>
+
+                
+<!-- Right Hero Column: Medical Image -->
+<div class="lg:col-span-5">
+    <div class="relative rounded-3xl overflow-hidden">
+        <img
+    src="{{ url_for('static', filename='heart2.jpg') }}"
+    alt="CardioSense - Intelligent Heart Disease Prediction"
+    class="w-full h-auto object-contain rounded-3xl"
+/>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+<!-- CardioSense Dashboard -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 lg:pt-24 pb-12">
+
+    <!-- Dashboard Heading -->
+    <div class="flex flex-col sm:flex-row sm:items-center
+                sm:justify-between gap-4 mb-8">
+        <div>
+            <p class="text-sm font-semibold text-rose-600 mb-1">
+                CARDIOSENSE OVERVIEW
+            </p>
+            <h2 class="text-3xl font-extrabold text-slate-900">
+                Health Dashboard
+            </h2>
+            <p class="text-slate-500 mt-2">
+                Access heart risk assessment, model insights and cardiology services.
+            </p>
+        </div>
+
+        <a href="{{ url_for('predict_page') }}"
+           class="inline-flex items-center justify-center gap-2
+                  px-5 py-3 rounded-xl bg-rose-600 text-white
+                  font-semibold shadow-lg shadow-rose-600/20
+                  hover:bg-rose-700 transition">
+            <i class="fa-solid fa-plus"></i>
+            New Assessment
+        </a>
+    </div>
+
+    <!-- Quick Action Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+
+        <!-- Risk Assessment -->
+        <a href="{{ url_for('predict_page') }}"
+           class="group bg-white border border-slate-200 rounded-2xl
+                  p-6 shadow-sm hover:shadow-lg hover:border-rose-200
+                  transition">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600
+                        flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">
+                Heart Risk Assessment
+            </h3>
+            <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                Enter clinical parameters and evaluate the predicted
+                heart disease risk.
+            </p>
+            <span class="text-sm font-semibold text-rose-600">
+                Start assessment
+                <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+            </span>
+        </a>
+
+        <!-- Doctors -->
+        <a href="{{ url_for('doctors_page') }}"
+           class="group bg-white border border-slate-200 rounded-2xl
+                  p-6 shadow-sm hover:shadow-lg hover:border-blue-200
+                  transition">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600
+                        flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">
+                Find a Cardiologist
+            </h3>
+            <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                Explore the available doctor directory and find
+                a suitable cardiac specialist.
+            </p>
+            <span class="text-sm font-semibold text-blue-600">
+                Explore doctors
+                <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+            </span>
+        </a>
+
+        <!-- Dataset -->
+        <a href="{{ url_for('dataset_page') }}"
+           class="group bg-white border border-slate-200 rounded-2xl
+                  p-6 shadow-sm hover:shadow-lg hover:border-emerald-200
+                  transition">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600
+                        flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-database"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">
+                Dataset Explorer
+            </h3>
+            <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                Explore the clinical dataset and understand
+                the parameters used by the prediction framework.
+            </p>
+            <span class="text-sm font-semibold text-emerald-600">
+                View dataset
+                <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+            </span>
+        </a>
+
+    </div>
+
+    <!-- Model Performance and Information -->
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+
+        <!-- Model Performance -->
+        <div class="lg:col-span-3 bg-white border border-slate-200
+                    rounded-2xl p-6 sm:p-8 shadow-sm">
+
+            <div class="flex items-center justify-between gap-3 mb-7">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">
+                        Model Performance
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Existing framework benchmark metrics
+                    </p>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-emerald-50
+                             text-emerald-700 text-xs font-semibold">
+                    <i class="fa-solid fa-chart-line mr-1"></i>
+                    Benchmarks
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div class="rounded-xl bg-slate-50 border border-slate-100 p-5">
+                    <p class="text-sm text-slate-500 mb-2">
+                        Champion Accuracy
+                    </p>
+                    <p class="text-3xl font-extrabold text-slate-900">
+                        85.3%
+                    </p>
+                    <div class="h-2 bg-slate-200 rounded-full mt-4 overflow-hidden">
+                        <div class="h-full w-[85.3%] bg-rose-500 rounded-full"></div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">
+                        Reported benchmark
+                    </p>
+                </div>
+
+                <div class="rounded-xl bg-slate-50 border border-slate-100 p-5">
+                    <p class="text-sm text-slate-500 mb-2">
+                        Peak ROC-AUC
+                    </p>
+                    <p class="text-3xl font-extrabold text-slate-900">
+                        0.917
+                    </p>
+                    <div class="h-2 bg-slate-200 rounded-full mt-4 overflow-hidden">
+                        <div class="h-full w-[91.7%] bg-blue-500 rounded-full"></div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">
+                        Reported benchmark
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="mt-5 p-4 rounded-xl bg-blue-50 border border-blue-100">
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-info text-blue-600 mt-1"></i>
+                    <p class="text-sm text-blue-900 leading-relaxed">
+                        These are the benchmark values shown in the existing
+                        homepage. Verify them against the saved evaluation
+                        results before presenting them as current model metrics.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="lg:col-span-2 bg-slate-900 text-white rounded-2xl
+                    p-6 sm:p-8 shadow-sm">
+
+            <div class="w-12 h-12 rounded-xl bg-white/10 text-rose-400
+                        flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+
+            <h3 class="text-xl font-bold mb-2">
+                Your Heart Health
+            </h3>
+
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Use clinical measurements to obtain a machine-learning
+                risk estimate and understand the next steps.
+            </p>
+
+            <div class="space-y-4">
+
+                <div class="flex gap-3 items-start">
+                    <i class="fa-solid fa-check-circle text-emerald-400 mt-1"></i>
+                    <div>
+                        <p class="font-semibold text-sm">Clinical inputs</p>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Enter the required patient parameters.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 items-start">
+                    <i class="fa-solid fa-check-circle text-emerald-400 mt-1"></i>
+                    <div>
+                        <p class="font-semibold text-sm">ML-based prediction</p>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Review the model's estimated risk.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 items-start">
+                    <i class="fa-solid fa-check-circle text-emerald-400 mt-1"></i>
+                    <div>
+                        <p class="font-semibold text-sm">Professional guidance</p>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Consult a qualified healthcare professional.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="{{ url_for('predict_page') }}"
+               class="mt-7 flex items-center justify-center gap-2
+                      w-full rounded-xl bg-rose-600 hover:bg-rose-500
+                      py-3 px-4 font-semibold transition">
+                Assess Risk
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+
+    
+
+    <!-- Medical Disclaimer -->
+    <div class="flex items-start gap-3 rounded-xl border border-amber-200
+                bg-amber-50 p-5">
+        <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-1"></i>
+        <div>
+            <h4 class="font-bold text-amber-900 text-sm">
+                Medical Disclaimer
+            </h4>
+            <p class="text-sm text-amber-800 mt-1 leading-relaxed">
+                CardioSense provides machine-learning estimates for
+                informational and educational purposes. Predictions are
+                not a confirmed diagnosis and do not replace professional
+                medical evaluation. Seek urgent medical care for emergency
+                symptoms.
+            </p>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
